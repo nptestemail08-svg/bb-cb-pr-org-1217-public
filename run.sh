@@ -1,1 +1,2 @@
-echo BB_ORG_PR_NO_ROLE_1217
+echo BB_CB_RETRY_MIN_ROLE_1218
+exit 42
