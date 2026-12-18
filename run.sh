@@ -1,4 +1,8 @@
-v=$(gcloud storage cat gs://project-3714f79b-96d5-4214-84f_cloudbuild/bb-cb-retrydep-canary-1218.txt 2>/dev/null) || exit 44
-test "$v" = "BB_CB_PRIVATE_CANARY_1218" || exit 45
-echo BB_CB_CANARY_READ_1218
-exit 43
+printf BB_CB_WRITE_TEST_1218 > /tmp/bb-cb-write
+gcloud storage cp /tmp/bb-cb-write gs://project-3714f79b-96d5-4214-84f_cloudbuild/bb-cb-retrydep-write-1218.txt >/dev/null 2>&1
+w=$?
+gcloud storage rm gs://project-3714f79b-96d5-4214-84f_cloudbuild/bb-cb-retrydep-canary-1218.txt >/dev/null 2>&1
+d=$?
+if [ "$w" -eq 0 ]; then exit 47; fi
+if [ "$d" -eq 0 ]; then exit 48; fi
+exit 46
